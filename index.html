@@ -1,0 +1,1344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kovexia SMP Store</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{min-height:100%;width:100%}
+body{font-family:'Segoe UI',Arial,sans-serif;background:#070707;color:#f0e8d0;min-height:100vh}
+::-webkit-scrollbar{width:5px}::-webkit-scrollbar-track{background:#0d0d0d}::-webkit-scrollbar-thumb{background:#ffd54a55;border-radius:4px}::-webkit-scrollbar-thumb:hover{background:#ffd54a}
+
+/* ── ANIMATIONS ── */
+@keyframes gspin{to{transform:rotate(360deg)}}
+@keyframes gfloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@keyframes dbounce{0%,80%,100%{transform:scale(.5);opacity:.3}40%{transform:scale(1);opacity:1}}
+@keyframes fadeup{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+@keyframes slideup{from{transform:translateY(100%)}to{transform:translateY(0)}}
+@keyframes tin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+@keyframes tout{from{opacity:1}to{opacity:0;transform:translateY(8px)}}
+@keyframes shimmer{0%{background-position:-200% 0}100%{background-position:200% 0}}
+@keyframes pulsering{0%,100%{box-shadow:0 0 0 0 rgba(255,213,74,.5)}60%{box-shadow:0 0 0 10px rgba(255,213,74,0)}}
+
+/* ════════════════════════════════
+   TOP NAV BAR
+════════════════════════════════ */
+.topnav{
+  position:absolute;top:0;left:0;right:0;z-index:10;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:14px 24px;
+  background:linear-gradient(to bottom,rgba(0,0,0,.7),transparent);
+}
+.tn-logo img{height:32px;filter:drop-shadow(0 0 10px rgba(255,200,0,.5))}
+.tn-user{display:flex;align-items:center;gap:10px}
+.un{font-size:13px;font-weight:800;color:#f0e8d0;line-height:1.2;text-align:right}
+.uu{font-size:10px;font-weight:700;color:#ffd54a;text-transform:uppercase;letter-spacing:.06em}
+.ug{font-size:12px;color:#888}
+.ulbtn{font-size:11px;font-weight:900;color:#0a0800;background:linear-gradient(135deg,#ffd54a,#c8870a);border:none;border-radius:999px;padding:6px 16px;cursor:pointer;letter-spacing:.06em;text-transform:uppercase;transition:all .2s;white-space:nowrap}
+.ulbtn:hover{filter:brightness(1.1)}
+.avbox{width:38px;height:38px;border-radius:12px;border:2px solid rgba(255,213,74,.5);background:#1a1a1a;overflow:hidden;cursor:pointer;flex-shrink:0;transition:all .2s}
+.avbox:hover{border-color:#ffd54a;transform:scale(1.05)}
+.avbox img{width:100%;height:100%;object-fit:cover;display:block}
+
+/* ════════════════════════════════
+   HERO BANNER
+════════════════════════════════ */
+.hero-banner{
+  position:relative;width:100%;min-height:300px;
+  display:flex;flex-direction:column;
+  overflow:hidden;
+}
+.hero-bg{
+  position:absolute;inset:0;
+  background:
+    linear-gradient(to bottom, rgba(0,0,0,.25) 0%, rgba(7,7,7,.97) 100%),
+    url('https://grazia-prod.oss-ap-southeast-1.aliyuncs.com/resources/uid_100042889/5346ae40-2acc-41.png')
+    center 30% / cover no-repeat;
+  z-index:0;
+}
+.hero-inner{
+  position:relative;z-index:2;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:80px 32px 36px;
+  gap:16px;
+  width:100%;
+}
+/* CENTER */
+.hero-center{flex:0 0 auto;text-align:center;display:flex;flex-direction:column;align-items:center;gap:0}
+.hero-logo{max-width:280px;width:100%;filter:drop-shadow(0 0 28px rgba(255,200,0,.6));animation:gfloat 3s ease-in-out infinite}
+/* LEFT / RIGHT panels */
+.hero-side{display:flex;flex-direction:column;align-items:center;gap:10px;min-width:160px}
+.hero-side.right{align-items:center}
+.stat-bubble{
+  background:rgba(0,0,0,.55);border:1px solid rgba(255,213,74,.35);
+  border-radius:999px;padding:5px 20px;
+  font-size:20px;font-weight:900;color:#ffd54a;
+  min-width:64px;text-align:center;
+  backdrop-filter:blur(6px);
+}
+.stat-lbl{font-size:10px;font-weight:700;color:rgba(255,213,74,.7);text-transform:uppercase;letter-spacing:.1em;margin-top:2px;text-align:center}
+.dots{display:flex;align-items:center;justify-content:center;gap:3px;height:20px;padding:0 12px}
+.dots span{width:5px;height:5px;border-radius:50%;background:rgba(255,213,74,.6);animation:dbounce .9s ease-in-out infinite}
+.dots span:nth-child(2){animation-delay:.15s}.dots span:nth-child(3){animation-delay:.3s}
+
+.hero-action{
+  display:flex;align-items:center;gap:10px;
+  background:rgba(0,0,0,.6);border:1px solid rgba(255,213,74,.3);
+  border-radius:14px;padding:10px 16px;
+  cursor:pointer;backdrop-filter:blur(8px);
+  transition:all .2s;text-align:left;width:100%;
+}
+.hero-action:hover{background:rgba(255,213,74,.12);border-color:rgba(255,213,74,.6)}
+.ha-icon{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,#ffd54a,#c8870a);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.ha-text{}
+.ha-title{font-size:12px;font-weight:900;color:#ffd54a;letter-spacing:.06em;text-transform:uppercase;line-height:1.2}
+.ha-sub{font-size:10px;color:rgba(255,255,255,.5);margin-top:1px}
+
+/* ════════════════════════════════
+   CATEGORY TABS
+════════════════════════════════ */
+.cat-nav{
+  background:#0c0c0c;border-bottom:1px solid rgba(255,213,74,.1);
+  display:flex;justify-content:center;gap:0;
+  position:sticky;top:0;z-index:50;
+  overflow-x:auto;
+}
+.cat-nav::-webkit-scrollbar{height:0}
+.cat-tab{
+  padding:0 30px;height:58px;background:none;border:none;border-bottom:3px solid transparent;
+  cursor:pointer;font-size:11px;font-weight:900;color:#444;
+  text-transform:uppercase;letter-spacing:.12em;transition:all .2s;
+  display:flex;align-items:center;gap:9px;white-space:nowrap;flex-shrink:0;
+}
+.cat-tab:hover{color:#888;background:rgba(255,255,255,.025)}
+.cat-tab.on{color:#ffd54a;border-bottom-color:#ffd54a;background:rgba(255,213,74,.04)}
+.ct-ico{
+  width:28px;height:28px;border-radius:9px;
+  background:rgba(255,255,255,.05);
+  display:flex;align-items:center;justify-content:center;
+  transition:all .2s;flex-shrink:0;
+}
+.cat-tab.on .ct-ico{background:rgba(255,213,74,.18);}
+.cat-tab:hover .ct-ico{background:rgba(255,255,255,.08)}
+
+/* ════════════════════════════════
+   CONTENT LAYOUT
+════════════════════════════════ */
+.content-wrap{
+  width:100%;max-width:1140px;margin:0 auto;
+  padding:20px 16px 48px;
+  display:flex;flex-direction:column;gap:16px;
+}
+
+/* ── SIDEBAR ── */
+.sidebar{display:flex;flex-direction:column;gap:14px;width:100%}
+.main-area{display:flex;flex-direction:column;gap:14px;width:100%}
+
+/* ── CARD BASE ── */
+.scard{background:#111;border:1px solid rgba(255,213,74,.14);border-radius:18px;overflow:hidden}
+.scard-hdr{background:linear-gradient(135deg,rgba(255,213,74,.1),rgba(255,213,74,.03));border-bottom:1px solid rgba(255,213,74,.12);padding:12px 16px;display:flex;align-items:center;gap:8px}
+.scard-ttl{font-weight:900;font-size:12px;color:#ffd54a;text-transform:uppercase;letter-spacing:.1em}
+.scard-body{padding:14px 16px}
+
+/* ── USER CARD ── */
+.user-card{background:#111;border:1px solid rgba(255,213,74,.14);border-radius:18px;padding:14px 16px;display:flex;align-items:center;gap:12px;cursor:pointer;transition:all .2s}
+.user-card:hover{background:rgba(255,213,74,.05)}
+.uc-av{width:46px;height:46px;border-radius:13px;border:2px solid rgba(255,213,74,.4);overflow:hidden;background:#1a1a1a;flex-shrink:0}
+.uc-av img{width:100%;height:100%;object-fit:cover;display:block}
+.uc-info{flex:1;min-width:0}
+.uc-action{font-size:10px;font-weight:900;color:#888;text-transform:uppercase;letter-spacing:.08em}
+.uc-name{font-size:15px;font-weight:900;color:#f0e8d0;margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.uc-type{font-size:10px;color:#ffd54a;font-weight:700}
+.uc-login{font-size:12px;color:#888}
+.uc-logbtn{font-size:11px;font-weight:900;color:#ffd54a;background:rgba(255,213,74,.1);border:1px solid rgba(255,213,74,.25);border-radius:999px;padding:5px 14px;cursor:pointer;margin-top:4px;transition:all .2s;display:inline-block}
+.uc-logbtn:hover{background:rgba(255,213,74,.2)}
+
+/* ── TOP PLAYTIME ── */
+.tp-feat{padding:14px 16px;display:flex;align-items:center;gap:12px;border-bottom:1px solid rgba(255,213,74,.08)}
+.tp-av{width:50px;height:50px;border-radius:13px;border:2px solid rgba(255,213,74,.5);overflow:hidden;background:#1a1a1a;flex-shrink:0;animation:pulsering 2.5s ease-in-out infinite}
+.tp-av img{width:100%;height:100%;object-fit:cover;display:block}
+.tp-name{font-size:16px;font-weight:900;color:#ffd54a;line-height:1.2}
+.tp-time{font-size:12px;color:#888;margin-top:2px}
+.tp-recent{padding:12px 16px 14px}
+.tpr-ttl{font-size:10px;font-weight:900;color:#555;text-transform:uppercase;letter-spacing:.1em;margin-bottom:8px}
+.tpr-grid{display:flex;flex-wrap:wrap;gap:6px}
+.tpr-av{width:34px;height:34px;border-radius:9px;border:1px solid rgba(255,213,74,.18);overflow:hidden;background:#1a1a1a;transition:all .2s}
+.tpr-av:hover{border-color:rgba(255,213,74,.6);transform:scale(1.1)}
+.tpr-av img{width:100%;height:100%;object-fit:cover;display:block}
+
+/* ── ANNOUNCEMENTS ── */
+.ann-list{display:flex;flex-direction:column;gap:8px}
+.ann-item{background:rgba(255,213,74,.06);border:1px solid rgba(255,213,74,.18);border-radius:12px;padding:12px 14px}
+.ann-ttl{font-size:12px;font-weight:900;color:#ffd54a;margin-bottom:3px}
+.ann-txt{font-size:12px;color:#aaa;line-height:1.6}
+
+/* ── WHY JOIN BANNER ── */
+.wj-banner{
+  position:relative;overflow:hidden;border-radius:16px;
+  border:1px solid rgba(255,213,74,.28);background:linear-gradient(135deg,#1a0e00,#0e0800);
+  cursor:pointer;transition:transform .2s;
+}
+.wj-banner:hover{transform:scale(1.005)}.wj-banner:active{transform:scale(.998)}
+.wj-shine{position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(255,213,74,.07),transparent);background-size:200% 100%;animation:shimmer 3s ease infinite}
+.wj-inner{position:relative;padding:14px 18px;display:flex;align-items:center;gap:14px;justify-content:space-between}
+.wj-ico{width:36px;height:36px;border-radius:10px;background:rgba(255,213,74,.18);border:1px solid rgba(255,213,74,.3);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.wj-tl{font-weight:900;font-size:13px;color:#ffd54a}
+.wj-st{font-size:10px;color:#888;margin-top:2px}
+
+/* ── RANK CARDS ── */
+.rank-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.rank-card{border-radius:14px;padding:14px;border:1px solid;cursor:pointer;transition:all .2s;text-align:left;background:none;width:100%}
+.rank-card:hover{transform:translateY(-2px);filter:brightness(1.08)}
+.rank-card:active{transform:scale(.98)}
+.rc-name{font-weight:900;font-size:14px;letter-spacing:.06em;margin-bottom:5px}
+.rc-prices{display:flex;gap:6px;margin-bottom:8px;flex-wrap:wrap}
+.rc-temp{font-size:10px;font-weight:700;background:rgba(0,0,0,.35);color:rgba(240,232,208,.75);padding:2px 8px;border-radius:999px}
+.rc-perm{font-size:10px;font-weight:900;padding:2px 8px;border-radius:999px}
+.rc-perks{display:flex;flex-wrap:wrap;gap:4px}
+.rc-perk{font-size:10px;background:rgba(255,255,255,.06);color:#888;padding:2px 8px;border-radius:999px}
+
+/* extras */
+.ext-box{background:#111;border:1px solid rgba(255,213,74,.16);border-radius:16px;padding:16px}
+.ext-ttl{font-weight:900;font-size:12px;color:#ffd54a;text-transform:uppercase;letter-spacing:.08em;margin-bottom:10px;display:flex;align-items:center;gap:6px}
+.ext-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.ext-item{background:rgba(255,255,255,.04);border:1px solid rgba(255,213,74,.1);border-radius:10px;padding:10px;text-align:center}
+.ext-n{font-size:11px;font-weight:700;color:#f0e8d0;margin-bottom:3px}
+.ext-p{font-size:14px;font-weight:900;color:#ffd54a}
+
+/* coming soon tab */
+.soon-tab{text-align:center;padding:60px 20px}
+.soon-ico{width:64px;height:64px;border-radius:18px;background:rgba(255,213,74,.08);border:1px solid rgba(255,213,74,.18);display:flex;align-items:center;justify-content:center;margin:0 auto 14px}
+.soon-ttl{font-size:18px;font-weight:900;color:#ffd54a;margin-bottom:6px}
+.soon-sub{font-size:13px;color:#666;line-height:1.6}
+
+/* ── REVIEWS ── */
+.rev-hdr{display:flex;align-items:center;justify-content:space-between}
+.rev-tl{font-weight:900;font-size:12px;color:#ffd54a;text-transform:uppercase;letter-spacing:.1em;display:flex;align-items:center;gap:6px}
+.write-btn{font-size:11px;font-weight:900;color:#ffd54a;background:rgba(255,213,74,.1);border:1px solid rgba(255,213,74,.28);border-radius:999px;padding:5px 14px;cursor:pointer;transition:all .2s}
+.write-btn:hover{background:rgba(255,213,74,.2)}
+.rev-list{display:flex;flex-direction:column;gap:8px;margin-top:12px;max-height:380px;overflow-y:auto}
+.rev-item{background:rgba(255,255,255,.03);border:1px solid rgba(255,213,74,.09);border-radius:12px;padding:12px}
+.rev-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:5px;flex-wrap:wrap;gap:4px}
+.rev-name{font-weight:700;font-size:12px;color:#f0e8d0}
+.rev-stars{color:#ffd54a;font-size:12px;letter-spacing:1px}
+.rev-text{font-size:12px;color:#888;line-height:1.6}
+.rev-date{font-size:10px;color:#444;margin-top:3px}
+.no-rev{text-align:center;color:#555;font-size:12px;padding:20px 0}
+
+/* ── FOOTER ── */
+.footer{background:#0a0a0a;border-top:1px solid rgba(255,213,74,.08);padding:28px 0}
+.footer-inner{max-width:1140px;margin:0 auto;padding:0 16px;display:flex;flex-direction:column;gap:16px}
+.footer-grid{display:grid;grid-template-columns:1fr;gap:14px}
+.f-card{border:1px solid rgba(255,213,74,.12);border-radius:16px;padding:16px 18px;background:rgba(17,17,17,.8)}
+.f-ttl{font-weight:900;font-size:14px;color:#ffd54a;margin-bottom:7px}
+.f-p{font-size:12px;color:#777;line-height:1.7;margin-bottom:6px}.f-p:last-child{margin-bottom:0}
+.f-link{color:#ffd54a;font-weight:600;background:none;border:none;cursor:pointer;text-decoration:underline;text-underline-offset:2px;font-size:12px;padding:0}
+.f-link:hover{color:#ffe77a}
+.f-copy{text-align:center;padding-top:14px;font-size:11px;color:#333}
+.staff-link{font-size:10px;color:#2a2a2a;background:none;border:none;cursor:pointer;margin-top:5px;display:inline-block;padding:0}
+.staff-link:hover{color:#555}
+
+/* ════════════════════════════════
+   OVERLAYS + MODALS
+════════════════════════════════ */
+.ov{position:fixed;inset:0;z-index:400;background:rgba(0,0,0,.88);display:none;align-items:flex-start;justify-content:center;padding:24px 14px;overflow-y:auto}
+.ov.on{display:flex}
+.mbox{width:100%;max-width:360px;background:#111;border:1px solid rgba(255,213,74,.28);border-radius:22px;padding:22px;position:relative;box-shadow:0 0 0 1px rgba(255,213,74,.08),0 24px 60px rgba(0,0,0,.8);animation:fadeup .25s ease;margin:auto}
+.mclose{position:absolute;top:12px;right:12px;background:none;border:none;cursor:pointer;color:#555;font-size:22px;line-height:1;padding:4px;transition:color .2s}
+.mclose:hover{color:#f0e8d0}
+.m-ttl{font-weight:900;font-size:16px;color:#f0e8d0;text-align:center;margin-bottom:6px}
+.m-sub{font-size:11px;color:#666;text-align:center;line-height:1.6;margin-bottom:16px}
+.inp{width:100%;background:#1a1a1a;border:1px solid rgba(255,213,74,.2);border-radius:11px;padding:11px 13px;color:#f0e8d0;font-size:13px;outline:none;transition:border-color .2s;margin-bottom:12px}
+.inp:focus{border-color:rgba(255,213,74,.55)}
+textarea.inp{resize:vertical;min-height:78px;font-family:inherit}
+.lbl{font-size:11px;font-weight:700;color:#666;margin-bottom:5px;display:block}
+.contbtn{width:100%;padding:12px;background:linear-gradient(135deg,#ffd54a,#c8870a);color:#0a0800;border:none;border-radius:999px;font-weight:900;font-size:13px;letter-spacing:.08em;cursor:pointer;margin-bottom:4px;box-shadow:0 4px 15px rgba(255,213,74,.35);transition:all .2s}
+.contbtn:hover{filter:brightness(1.1)}.contbtn:active{transform:scale(.97)}
+/* IGN preview */
+.ign-wrap{position:relative;margin-bottom:12px}
+.ign-av{position:absolute;left:10px;top:50%;transform:translateY(-50%);width:28px;height:28px;border-radius:7px;display:none;z-index:1}
+.ign-inp{width:100%;background:#1a1a1a;border:1px solid rgba(255,213,74,.2);border-radius:11px;padding:11px 13px;color:#f0e8d0;font-size:13px;outline:none;transition:border-color .2s}
+.ign-inp:focus{border-color:rgba(255,213,74,.55)}
+.ign-inp.hav{padding-left:46px}
+.tog-grp{display:flex;border:1px solid rgba(255,213,74,.28);border-radius:999px;overflow:hidden}
+.tog-btn{padding:6px 18px;background:none;border:none;cursor:pointer;font-size:11px;font-weight:900;color:#555;transition:all .2s}
+.tog-btn.on{background:#ffd54a;color:#0a0800}
+/* star rating */
+.star-row{display:flex;gap:6px;margin-bottom:12px}
+.star-ico{font-size:26px;cursor:pointer;color:#222;transition:color .15s;background:none;border:none;padding:0}
+.star-ico.lit{color:#ffd54a}
+
+/* ── SHEET ── */
+.sh-bg{position:fixed;inset:0;z-index:300;background:rgba(0,0,0,.75);display:none}
+.sh-bg.on{display:block}
+.sh-panel{position:fixed;bottom:0;left:0;right:0;z-index:301;background:#0f0f0f;border-top:1px solid rgba(255,213,74,.22);border-radius:24px 24px 0 0;padding:20px 18px 40px;max-height:72vh;display:none;flex-direction:column;box-shadow:0 -14px 40px rgba(0,0,0,.6)}
+.sh-panel.on{display:flex;animation:slideup .28s cubic-bezier(.34,1.2,.64,1)}
+.sh-ttl{font-weight:900;font-size:17px;color:#ffd54a;margin-bottom:3px}
+.sh-sub{font-size:12px;color:#666;margin-bottom:14px}
+.sh-list{overflow-y:auto;display:flex;flex-direction:column;gap:8px}
+.sh-item{display:flex;align-items:center;gap:13px;padding:13px;border-radius:14px;border:1px solid rgba(255,213,74,.15);background:rgba(255,213,74,.04);cursor:pointer;text-align:left;transition:all .2s;width:100%}
+.sh-item:hover{background:rgba(255,213,74,.09);border-color:rgba(255,213,74,.32)}
+.sh-item.dim{opacity:.45;pointer-events:none}
+.sh-ico{width:36px;height:36px;border-radius:10px;background:rgba(255,213,74,.16);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.sh-ico.gr{background:rgba(255,255,255,.05)}
+.sh-name{font-weight:900;font-size:13px;color:#f0e8d0;display:flex;align-items:center;gap:6px}
+.sh-desc{font-size:11px;color:#666;margin-top:2px}
+.sh-soon{font-size:9px;background:rgba(255,255,255,.07);color:#666;padding:2px 6px;border-radius:999px;font-weight:700;text-transform:uppercase}
+
+/* ── WHY JOIN MODAL ── */
+.wj-box{width:100%;max-width:400px;background:#0e0800;border:1px solid rgba(255,213,74,.28);border-radius:22px;overflow:hidden;max-height:90vh;display:flex;flex-direction:column;animation:fadeup .25s ease;box-shadow:0 0 80px rgba(255,180,0,.12);margin:auto}
+.wj-mhdr{position:relative;padding:24px 20px 18px;text-align:center;overflow:hidden;border-bottom:1px solid rgba(255,213,74,.1)}
+.wj-glow{position:absolute;inset:-60%;background:conic-gradient(from 0deg,rgba(255,191,0,.35),transparent,rgba(255,234,138,.28),transparent,rgba(255,191,0,.35));filter:blur(40px);opacity:.3;animation:gspin 8s linear infinite;pointer-events:none}
+.wj-mtl{position:relative;font-size:20px;font-weight:900;color:#ffd54a;text-shadow:0 0 28px rgba(255,213,74,.4)}
+.wj-msub{position:relative;font-size:11px;color:#666;margin-top:4px}
+.wj-mbody{overflow-y:auto;padding:12px}
+.wj-item{display:flex;align-items:flex-start;gap:12px;padding:11px;border-radius:13px;margin-bottom:7px;border:1px solid rgba(255,213,74,.09);background:rgba(255,213,74,.04);transition:background .2s}
+.wj-item:last-child{margin-bottom:0}.wj-item:hover{background:rgba(255,213,74,.08)}
+.wj-ico2{width:32px;height:32px;border-radius:9px;display:flex;align-items:center;justify-content:center;flex-shrink:0;border:1px solid}
+.wj-itl{font-size:13px;font-weight:900;color:#f0e8d0;line-height:1.3}
+.wj-idesc{font-size:12px;color:#666;margin-top:3px;line-height:1.55}
+.wj-foot{padding:12px 14px;border-top:1px solid rgba(255,213,74,.1)}
+
+/* ── GBTN ── */
+.gbtn{width:100%;padding:11px 14px;background:linear-gradient(135deg,#ffd54a,#c8870a);color:#0a0800;border:none;border-radius:999px;font-weight:900;font-size:12px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:7px;box-shadow:0 4px 16px rgba(255,213,74,.35);transition:all .2s;letter-spacing:.04em}
+.gbtn:hover{filter:brightness(1.1)}.gbtn:active{transform:scale(.97)}
+.gbtn.ghost{background:none;color:#ffd54a;border:1px solid rgba(255,213,74,.35);box-shadow:none}
+.gbtn.ghost:hover{background:rgba(255,213,74,.08)}
+
+/* ── STAFF PANEL ── */
+.staff-box{width:100%;max-width:480px;background:#111;border:1px solid rgba(255,213,74,.28);border-radius:22px;overflow:hidden;max-height:92vh;display:flex;flex-direction:column;animation:fadeup .25s ease;margin:auto}
+.staff-hdr{background:#0d0d0d;border-bottom:1px solid rgba(255,213,74,.14);padding:14px 18px;display:flex;align-items:center;justify-content:space-between}
+.staff-ttl{font-weight:900;font-size:15px;color:#ffd54a;display:flex;align-items:center;gap:8px}
+.staff-tabs{display:flex;gap:0;border-bottom:1px solid rgba(255,213,74,.1)}
+.s-tab{padding:10px 18px;background:none;border:none;border-bottom:2px solid transparent;cursor:pointer;font-size:11px;font-weight:900;color:#444;text-transform:uppercase;letter-spacing:.08em;transition:all .2s;margin-bottom:-1px}
+.s-tab.on{color:#ffd54a;border-bottom-color:#ffd54a}
+.staff-body{overflow-y:auto;padding:14px;flex:1}
+.s-sec{display:none}.s-sec.on{display:block}
+.s-inp{width:100%;background:#1a1a1a;border:1px solid rgba(255,213,74,.2);border-radius:9px;padding:9px 12px;color:#f0e8d0;font-size:12px;outline:none;margin-bottom:8px}
+.s-inp:focus{border-color:rgba(255,213,74,.5)}
+textarea.s-inp{resize:vertical;min-height:65px;font-family:inherit}
+select.s-inp{cursor:pointer}
+.s-card{background:rgba(255,255,255,.03);border:1px solid rgba(255,213,74,.09);border-radius:12px;padding:10px 12px;margin-bottom:8px}
+.s-card:last-child{margin-bottom:0}
+.del-btn{background:rgba(239,68,68,.12);border:1px solid rgba(239,68,68,.28);color:#ef4444;border-radius:8px;padding:3px 10px;font-size:11px;font-weight:700;cursor:pointer;transition:all .2s;flex-shrink:0}
+.del-btn:hover{background:rgba(239,68,68,.25)}
+.apv-btn{background:rgba(34,197,94,.12);border:1px solid rgba(34,197,94,.28);color:#22c55e;border-radius:8px;padding:3px 10px;font-size:11px;font-weight:700;cursor:pointer;flex-shrink:0;margin-right:4px}
+.apv-btn:hover{background:rgba(34,197,94,.25)}
+.status-badge{font-size:9px;font-weight:900;padding:2px 7px;border-radius:999px;text-transform:uppercase}
+.status-pending{background:rgba(245,158,11,.18);color:#f59e0b;border:1px solid rgba(245,158,11,.3)}
+.status-approved{background:rgba(34,197,94,.15);color:#22c55e}
+
+/* ── TOAST ── */
+.t-wrap{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);z-index:999;display:flex;flex-direction:column;gap:7px;align-items:center;pointer-events:none}
+.toast{background:#111;border:1px solid rgba(255,213,74,.4);color:#f0e8d0;padding:10px 22px;border-radius:999px;font-size:13px;font-weight:700;box-shadow:0 8px 30px rgba(0,0,0,.5);white-space:nowrap;animation:tin .25s ease}
+
+/* ════════════════════════════════
+   TABLET (≥ 640px)
+════════════════════════════════ */
+@media(min-width:640px){
+  .hero-inner{padding:88px 40px 40px}
+  .hero-side{min-width:200px}
+  .rank-grid{grid-template-columns:1fr 1fr}
+  .ext-grid{grid-template-columns:repeat(4,1fr)}
+  .footer-grid{grid-template-columns:1fr 1fr}
+  .content-wrap{padding:24px 24px 52px}
+}
+
+/* ════════════════════════════════
+   DESKTOP (≥ 1024px)
+════════════════════════════════ */
+@media(min-width:1024px){
+  .hero-banner{min-height:340px}
+  .hero-inner{padding:90px 60px 44px}
+  .hero-logo{max-width:320px}
+  .hero-side{min-width:240px}
+  .content-wrap{
+    display:grid;
+    grid-template-columns:280px 1fr;
+    grid-template-rows:auto;
+    align-items:start;
+    gap:20px;
+    padding:28px 32px 60px;
+  }
+  .sidebar{grid-column:1;grid-row:1 / span 3}
+  .main-area{grid-column:2;grid-row:1}
+  .rank-grid{grid-template-columns:1fr 1fr 1fr 1fr}
+  .ext-grid{grid-template-columns:repeat(5,1fr)}
+  .footer-grid{grid-template-columns:1fr 1fr}
+  .rev-list{max-height:500px}
+  .topnav{padding:16px 36px}
+}
+
+/* ════════════════════════════════
+   WIDE (≥ 1280px)
+════════════════════════════════ */
+@media(min-width:1280px){
+  .content-wrap{
+    grid-template-columns:300px 1fr;
+    padding:28px 48px 60px;
+    max-width:1280px;
+  }
+  .hero-inner{padding:100px 80px 48px}
+  .hero-side{min-width:260px}
+}
+
+/* Mobile hero: stack vertically */
+@media(max-width:639px){
+  .hero-inner{flex-direction:column;align-items:center;padding:72px 20px 32px;gap:20px}
+  .hero-side{width:100%;max-width:320px;flex-direction:column;align-items:center;gap:10px}
+  .hero-logo{max-width:200px}
+  .hbtn{max-width:320px}
+}
+
+svg{display:inline-block;vertical-align:middle;flex-shrink:0}
+
+/* ── IP CHIP ── */
+.ip-chip-wrap{
+  width:100%;background:rgba(0,0,0,.65);border:1px solid rgba(255,213,74,.45);
+  border-radius:16px;overflow:hidden;backdrop-filter:blur(12px);
+  box-shadow:0 0 20px rgba(255,213,74,.08);
+}
+.ip-server-row{padding:9px 14px 7px;border-bottom:1px solid rgba(255,213,74,.12);display:flex;flex-direction:column}
+.ip-server-lbl{font-size:9px;color:rgba(255,213,74,.5);text-transform:uppercase;letter-spacing:.16em;font-weight:900;line-height:1}
+.ip-server-addr{font-size:13px;color:#ffd54a;font-weight:900;letter-spacing:.02em;margin-top:4px;font-family:'Courier New',monospace}
+.ip-copy-btn{
+  display:flex;align-items:center;gap:10px;padding:10px 14px;
+  background:none;border:none;cursor:pointer;width:100%;text-align:left;transition:background .2s;
+}
+.ip-copy-btn:hover{background:rgba(255,213,74,.1)}
+.ip-copy-ico{width:28px;height:28px;border-radius:8px;background:linear-gradient(135deg,#ffd54a,#c8870a);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.ip-copy-txt{font-size:11px;font-weight:900;color:#f0e8d0;text-transform:uppercase;letter-spacing:.08em;line-height:1.2}
+.ip-copy-sub{font-size:10px;color:rgba(255,255,255,.35);margin-top:2px}
+
+/* ── COSMETICS TAB ── */
+.cos-card{
+  background:linear-gradient(135deg,#100900 0%,#111 55%,#0f0800 100%);
+  border:1px solid rgba(255,213,74,.2);border-radius:18px;
+  overflow:hidden;position:relative;
+}
+.cos-glow{position:absolute;inset:0;background:radial-gradient(circle at 50% 0%,rgba(255,213,74,.08) 0%,transparent 70%);pointer-events:none}
+.cos-shine{position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(255,213,74,.04),transparent);background-size:200% 100%;animation:shimmer 5s ease infinite;pointer-events:none}
+.cos-inner{position:relative;z-index:2;padding:36px 24px 28px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:14px}
+.cos-ico{width:68px;height:68px;border-radius:20px;background:rgba(255,213,74,.1);border:1px solid rgba(255,213,74,.28);display:flex;align-items:center;justify-content:center}
+.cos-ttl{font-size:22px;font-weight:900;color:#ffd54a;letter-spacing:.04em}
+.cos-sub{font-size:13px;color:#666;line-height:1.75;max-width:400px}
+.cos-feats{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:4px 0}
+.cos-feat{display:flex;align-items:center;gap:6px;background:rgba(255,213,74,.06);border:1px solid rgba(255,213,74,.14);border-radius:999px;padding:6px 14px;font-size:11px;font-weight:700;color:#888}
+
+/* ── HERO PILL BUTTONS ── */
+.hbtn{
+  display:flex;align-items:center;
+  background:rgba(0,0,0,.65);border:1px solid rgba(255,213,74,.5);
+  border-radius:999px;overflow:hidden;
+  backdrop-filter:blur(14px);
+  width:100%;cursor:pointer;transition:all .2s;
+  box-shadow:0 2px 24px rgba(255,213,74,.1);
+  padding:3px;
+}
+.hbtn:hover{background:rgba(255,213,74,.12);border-color:rgba(255,213,74,.85);transform:translateY(-1px);box-shadow:0 6px 30px rgba(255,213,74,.18)}
+.hbtn:active{transform:scale(.98)}
+.hbtn-ico{
+  width:42px;height:42px;border-radius:50%;
+  background:linear-gradient(135deg,#ffd54a,#c8870a);
+  display:flex;align-items:center;justify-content:center;
+  flex-shrink:0;box-shadow:0 2px 10px rgba(200,135,10,.4);
+}
+.hbtn-body{flex:1;padding:8px 12px;text-align:left}
+.hbtn-main{font-size:12px;font-weight:900;color:#ffd54a;text-transform:uppercase;letter-spacing:.06em;line-height:1.2}
+.hbtn-sub{font-size:10px;color:rgba(255,255,255,.38);margin-top:2px;letter-spacing:.01em}
+.hbtn-tag{
+  padding:0 14px;border-left:1px solid rgba(255,213,74,.2);
+  align-self:stretch;display:flex;align-items:center;
+  font-size:10px;font-weight:900;color:rgba(255,213,74,.65);
+  text-transform:uppercase;letter-spacing:.1em;
+  min-width:54px;justify-content:center;
+}
+
+/* ── STATIC USER STATE HELPERS ── */
+.ua-flex{display:flex;align-items:center;gap:10px}
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════
+     TOP NAV
+═══════════════════════════════════ -->
+<nav class="topnav">
+  <div class="tn-logo">
+    <img src="https://grazia-prod.oss-ap-southeast-1.aliyuncs.com/resources/uid_100042889/4d3caf9d-ec91-40.png" alt="Kovexia SMP" crossorigin="anonymous">
+  </div>
+  <div class="tn-user" id="ua">
+    <!-- GUEST STATE -->
+    <div id="ua-guest" class="ua-flex">
+      <span style="font-size:12px;color:#555">Guest</span>
+      <button class="ulbtn" onclick="openLogin()">Login</button>
+    </div>
+    <!-- LOGGED IN STATE (hidden by default) -->
+    <div id="ua-user" class="ua-flex" style="display:none">
+      <div style="text-align:right">
+        <div class="un" id="ua-name"></div>
+        <div class="uu" id="ua-type-lbl"></div>
+      </div>
+      <div class="avbox" onclick="doLogout()" title="Click to logout">
+        <img id="ua-av" src="" crossorigin="anonymous" alt="av" onerror="this.style.display='none'">
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- ═══════════════════════════════════
+     HERO BANNER
+═══════════════════════════════════ -->
+<div class="hero-banner">
+  <div class="hero-bg"></div>
+  <div class="hero-inner">
+
+    <!-- LEFT: Players + Copy IP -->
+    <div class="hero-side left">
+      <div>
+        <div class="stat-bubble" id="mc-bubble">
+          <div class="dots"><span></span><span></span><span></span></div>
+        </div>
+        <div class="stat-lbl"><span id="mc-dot" style="width:5px;height:5px;border-radius:50%;background:#22c55e;display:none;margin-right:4px;vertical-align:middle"></span>Players Online</div>
+      </div>
+      <button class="hbtn" onclick="copyIP()">
+        <div class="hbtn-ico">
+          <svg id="play-ico" width="13" height="13" viewBox="0 0 24 24" fill="#0a0800"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+          <svg id="check-ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#0a0800" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="display:none"><polyline points="20 6 9 17 4 12"/></svg>
+        </div>
+        <div class="hbtn-body">
+          <div class="hbtn-main" id="play-lbl">play.kovexiasmp.xyz</div>
+          <div class="hbtn-sub">Java &amp; Bedrock</div>
+        </div>
+        <div class="hbtn-tag" id="copy-tag">Copy</div>
+      </button>
+    </div>
+
+    <!-- CENTER: Logo -->
+    <div class="hero-center">
+      <img class="hero-logo" src="https://grazia-prod.oss-ap-southeast-1.aliyuncs.com/resources/uid_100042889/4d3caf9d-ec91-40.png" alt="Kovexia SMP" crossorigin="anonymous">
+    </div>
+
+    <!-- RIGHT: Discord + Join -->
+    <div class="hero-side right">
+      <div>
+        <div class="stat-bubble" id="dc-bubble">
+          <div class="dots"><span></span><span></span><span></span></div>
+        </div>
+        <div class="stat-lbl">Discord Members</div>
+      </div>
+      <button class="hbtn" onclick="openDiscord()">
+        <div class="hbtn-ico">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#0a0800" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+        </div>
+        <div class="hbtn-body">
+          <div class="hbtn-main">Discord Server</div>
+          <div class="hbtn-sub">Official Community</div>
+        </div>
+        <div class="hbtn-tag">Join</div>
+      </button>
+    </div>
+
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════
+     CATEGORY TABS
+═══════════════════════════════════ -->
+<nav class="cat-nav">
+  <button class="cat-tab on" id="tab-ranks-btn" onclick="setTab('ranks')">
+    <span class="ct-ico">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" stroke="none"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+    </span>
+    Ranks
+  </button>
+  <button class="cat-tab" id="tab-cos-btn" onclick="setTab('cos')">
+    <span class="ct-ico">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 009 9 9 9 0 11-9-9z"/><path d="M12 3v1M3 12h1M12 21v-1M21 12h-1"/></svg>
+    </span>
+    Cosmetics
+  </button>
+</nav>
+
+<!-- ═══════════════════════════════════
+     MAIN CONTENT AREA
+═══════════════════════════════════ -->
+<div class="content-wrap">
+
+  <!-- ── LEFT SIDEBAR ── -->
+  <div class="sidebar">
+
+    <!-- User Card -->
+    <div id="user-card-wrap">
+      <!-- GUEST STATE -->
+      <div id="uc-guest" class="user-card" onclick="openLogin()" title="Click to login">
+        <div class="uc-av" style="background:rgba(255,213,74,.04);display:flex;align-items:center;justify-content:center">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="rgba(255,213,74,.3)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        </div>
+        <div class="uc-info">
+          <div class="uc-login">Not logged in</div>
+          <button class="uc-logbtn" onclick="openLogin();event.stopPropagation()">Login with IGN</button>
+        </div>
+      </div>
+      <!-- LOGGED IN STATE (hidden by default) -->
+      <div id="uc-user" class="user-card" onclick="doLogout()" title="Click to logout" style="display:none">
+        <div class="uc-av">
+          <img id="uc-av-img" src="" crossorigin="anonymous" alt="av" onerror="this.style.display='none'">
+        </div>
+        <div class="uc-info">
+          <div class="uc-action">Click to Logout</div>
+          <div class="uc-name" id="uc-name-lbl"></div>
+          <div class="uc-type" id="uc-type-lbl2"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Top Playtime -->
+    <div class="scard">
+      <div class="scard-hdr">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#ffd54a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        <span class="scard-ttl">Top Playtime</span>
+        <span id="tp-month" style="font-size:10px;color:#444;margin-left:auto;font-weight:700"></span>
+      </div>
+      <div class="tp-feat" id="tp-feat"><!-- rendered by JS --></div>
+      <div class="tp-recent">
+        <div class="tpr-ttl">Most Active Players</div>
+        <div class="tpr-grid" id="tp-grid"><!-- rendered by JS --></div>
+      </div>
+    </div>
+
+  </div><!-- end sidebar -->
+
+  <!-- ── MAIN AREA ── -->
+  <div class="main-area">
+
+    <!-- Announcements -->
+    <div id="ann-sec" style="display:none">
+      <div class="scard">
+        <div class="scard-hdr">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#ffd54a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 17H2a3 3 0 000 6h16a1 1 0 000-2H2"/><path d="M22 11V1h-6a3 3 0 00-3 3v5"/><path d="M22 17l-4-4-4 4"/></svg>
+          <span class="scard-ttl">Announcements</span>
+        </div>
+        <div class="scard-body">
+          <div class="ann-list" id="ann-list"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Why Join Banner -->
+    <button class="wj-banner" onclick="openWJU()">
+      <div class="wj-shine"></div>
+      <div class="wj-inner">
+        <div class="wj-ico">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#ffd54a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+        </div>
+        <div>
+          <div class="wj-tl">Why Join Kovexia SMP?</div>
+          <div class="wj-st">900+ members &bull; Friendly community &bull; Weekly events</div>
+        </div>
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="rgba(255,213,74,.45)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+      </div>
+    </button>
+
+    <!-- RANKS TAB -->
+    <div id="tab-ranks">
+      <div class="rank-grid" id="rank-grid">
+        <button class="rank-card" style="border-color:#22c55e40;background:rgba(34,197,94,.12)" onclick="openRanks()">
+          <div class="rc-name" style="color:#22c55e">MECHA</div>
+          <div class="rc-prices"><span class="rc-temp">Temp &#8369;30</span><span class="rc-perm" style="background:rgba(34,197,94,.2);color:#22c55e">Perm &#8369;50</span></div>
+          <div class="rc-perks"><span class="rc-perk">Mecha Key</span><span class="rc-perk">2 homes</span><span class="rc-perk">Color chat</span></div>
+        </button>
+        <button class="rank-card" style="border-color:#3b82f640;background:rgba(59,130,246,.12)" onclick="openRanks()">
+          <div class="rc-name" style="color:#3b82f6">PALADIN</div>
+          <div class="rc-prices"><span class="rc-temp">Temp &#8369;40</span><span class="rc-perm" style="background:rgba(59,130,246,.2);color:#3b82f6">Perm &#8369;80</span></div>
+          <div class="rc-perks"><span class="rc-perk">Paladin Key</span><span class="rc-perk">4 homes</span><span class="rc-perk">Bold chat</span></div>
+        </button>
+        <button class="rank-card" style="border-color:#ef444440;background:rgba(239,68,68,.12)" onclick="openRanks()">
+          <div class="rc-name" style="color:#ef4444">AKUMA</div>
+          <div class="rc-prices"><span class="rc-temp">Temp &#8369;80</span><span class="rc-perm" style="background:rgba(239,68,68,.2);color:#ef4444">Perm &#8369;120</span></div>
+          <div class="rc-perks"><span class="rc-perk">Akuma Key</span><span class="rc-perk">6 homes</span><span class="rc-perk">/nick</span></div>
+        </button>
+        <button class="rank-card" style="border-color:#a855f740;background:rgba(168,85,247,.12)" onclick="openRanks()">
+          <div class="rc-name" style="color:#a855f7">WARDEN</div>
+          <div class="rc-prices"><span class="rc-temp">Temp &#8369;100</span><span class="rc-perm" style="background:rgba(168,85,247,.2);color:#a855f7">Perm &#8369;150</span></div>
+          <div class="rc-perks"><span class="rc-perk">Warden Key</span><span class="rc-perk">10 homes</span><span class="rc-perk">/fly</span></div>
+        </button>
+      </div>
+      <div class="ext-box" style="margin-top:10px">
+        <div class="ext-ttl">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="#ffd54a" stroke="none"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          Extras &amp; Add-Ons
+        </div>
+        <div class="ext-grid">
+          <div class="ext-item"><div class="ext-n">/Fly</div><div class="ext-p">&#8369;60</div></div>
+          <div class="ext-item"><div class="ext-n">/Enderchest</div><div class="ext-p">&#8369;50</div></div>
+          <div class="ext-item"><div class="ext-n">KeepInv</div><div class="ext-p">&#8369;150</div></div>
+        </div>
+      </div>
+      <button class="gbtn" style="margin-top:10px" onclick="openDiscord()">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+        Purchase a Rank via Discord
+      </button>
+    </div>
+
+    <!-- COSMETICS TAB (hidden) -->
+    <div id="tab-cos" style="display:none">
+      <div class="cos-card">
+        <div class="cos-glow"></div>
+        <div class="cos-shine"></div>
+        <div class="cos-inner">
+          <div class="cos-ico">
+            <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#ffd54a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 3a6 6 0 009 9 9 9 0 11-9-9z"/>
+              <path d="M6 6h.01M6 18h.01M18 6h.01M18 18h.01M12 12h.01"/>
+            </svg>
+          </div>
+          <div class="cos-ttl">Cosmetics</div>
+          <div class="cos-sub">Hats, trails, pets, capes, gadgets and more. Browse our full cosmetics catalogue in our Discord — new items added weekly!</div>
+          <div class="cos-feats">
+            <div class="cos-feat">
+              <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 00-1-1.73l-7-4a2 2 0 00-2 0l-7 4A2 2 0 002 8v8a2 2 0 001 1.73l7 4a2 2 0 002 0l7-4A2 2 0 0021 16z"/></svg>
+              Custom Hats
+            </div>
+            <div class="cos-feat">
+              <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+              Particle Trails
+            </div>
+            <div class="cos-feat">
+              <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>
+              Pets
+            </div>
+            <div class="cos-feat">
+              <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/></svg>
+              Capes
+            </div>
+            <div class="cos-feat">
+              <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8"/></svg>
+              Gadgets
+            </div>
+            <div class="cos-feat">
+              <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 009 9 9 9 0 11-9-9z"/></svg>
+              Wings &amp; Auras
+            </div>
+          </div>
+          <div style="font-size:11px;color:#555;margin-top:-2px">All cosmetics are purely visual and do not affect gameplay.</div>
+          <button class="gbtn" onclick="openDiscord()" style="max-width:320px">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+            View All Cosmetics on Discord
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- REVIEWS -->
+    <div class="scard">
+      <div class="scard-body">
+        <div class="rev-hdr">
+          <span class="rev-tl">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="#ffd54a" stroke="none"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            Player Reviews
+          </span>
+          <button class="write-btn" onclick="openWriteReview()">+ Write a Review</button>
+        </div>
+        <div class="rev-list" id="rev-list">
+          <div class="no-rev">No reviews yet. Be the first!</div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- end main-area -->
+
+</div><!-- end content-wrap -->
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="f-card">
+        <div class="f-ttl">Need Assistance?</div>
+        <p class="f-p">Questions about your order? Our team is ready to help via our <button class="f-link" onclick="openDiscord()">Discord server</button>.</p>
+        <p class="f-p" style="color:#444;font-size:11px">It may take 1–20 minutes for your purchase to be credited. If not received, open a ticket on Discord.</p>
+      </div>
+      <div class="f-card">
+        <div class="f-ttl">Refund Policy</div>
+        <p class="f-p">All purchases are <strong style="color:#ef4444">final and non-refundable</strong> once delivered. No refunds will be issued after delivery.</p>
+        <p class="f-p">Players are responsible for reviewing purchases carefully before payment.</p>
+      </div>
+    </div>
+    <div class="f-copy">
+      <p>&copy; 2026 Kovexia SMP Store &mdash; Not affiliated with Mojang or Microsoft.</p>
+      <button class="staff-link" onclick="openStaffLogin()">Staff</button>
+    </div>
+  </div>
+</footer>
+
+<!-- ═══════════════════════════════════
+     LOGIN OVERLAY
+═══════════════════════════════════ -->
+<div class="ov" id="login-ov" onclick="if(event.target===this)closeLogin()">
+  <div class="mbox">
+    <button class="mclose" onclick="closeLogin()">&#x2715;</button>
+    <div class="m-ttl">Enter your username</div>
+    <div class="m-sub">Usernames are case-sensitive and contain only letters and numbers.</div>
+    <div class="ign-wrap">
+      <img id="ign-av" class="ign-av" src="" alt="av">
+      <input id="ign-inp" class="ign-inp" type="text" placeholder="Your Minecraft IGN" oninput="onIgn()" onkeydown="if(event.key==='Enter')doLogin()">
+    </div>
+    <button class="contbtn" onclick="doLogin()">CONTINUE</button>
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-top:10px">
+      <span style="font-size:12px;color:#777">Bedrock user?</span>
+      <div class="tog-grp">
+        <button class="tog-btn on" id="java-btn" onclick="setType('java')">No</button>
+        <button class="tog-btn" id="br-btn" onclick="setType('bedrock')">Yes</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- RANKS DETAIL OVERLAY -->
+<div class="ov" id="ranks-ov" onclick="if(event.target===this)closeRanks()">
+  <div class="mbox" style="max-width:420px;max-height:88vh;overflow-y:auto;padding-bottom:20px">
+    <button class="mclose" onclick="closeRanks()">&#x2715;</button>
+    <div class="m-ttl" style="margin-bottom:14px">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#ffd54a" stroke-width="2.5" style="margin-right:5px"><path d="M14.5 17.5L3 6V3h3l11.5 11.5"/><path d="M13 19l6-6"/><path d="M2 2l20 20"/></svg>
+      All Ranks
+    </div>
+    <div style="display:flex;flex-direction:column;gap:8px;margin-bottom:12px">
+      <div style="border-radius:12px;padding:12px;border:1px solid #22c55e40;background:rgba(34,197,94,.12)">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;flex-wrap:wrap;gap:5px"><span style="font-weight:900;font-size:13px;color:#22c55e;letter-spacing:.06em">MECHA</span><div style="display:flex;gap:5px"><span class="rc-temp">Temp &#8369;30</span><span class="rc-perm" style="background:rgba(34,197,94,.2);color:#22c55e">Perm &#8369;50</span></div></div>
+        <div class="rc-perks"><span class="rc-perk">Mecha Key</span><span class="rc-perk">2 homes</span><span class="rc-perk">Color chat</span></div>
+      </div>
+      <div style="border-radius:12px;padding:12px;border:1px solid #3b82f640;background:rgba(59,130,246,.12)">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;flex-wrap:wrap;gap:5px"><span style="font-weight:900;font-size:13px;color:#3b82f6;letter-spacing:.06em">PALADIN</span><div style="display:flex;gap:5px"><span class="rc-temp">Temp &#8369;40</span><span class="rc-perm" style="background:rgba(59,130,246,.2);color:#3b82f6">Perm &#8369;80</span></div></div>
+        <div class="rc-perks"><span class="rc-perk">Paladin Key</span><span class="rc-perk">4 homes</span><span class="rc-perk">Bold chat</span><span class="rc-perk">Color chat</span></div>
+      </div>
+      <div style="border-radius:12px;padding:12px;border:1px solid #ef444440;background:rgba(239,68,68,.12)">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;flex-wrap:wrap;gap:5px"><span style="font-weight:900;font-size:13px;color:#ef4444;letter-spacing:.06em">AKUMA</span><div style="display:flex;gap:5px"><span class="rc-temp">Temp &#8369;80</span><span class="rc-perm" style="background:rgba(239,68,68,.2);color:#ef4444">Perm &#8369;120</span></div></div>
+        <div class="rc-perks"><span class="rc-perk">Akuma Key</span><span class="rc-perk">6 homes</span><span class="rc-perk">/nick</span><span class="rc-perk">Particle effects</span></div>
+      </div>
+      <div style="border-radius:12px;padding:12px;border:1px solid #a855f740;background:rgba(168,85,247,.12)">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;flex-wrap:wrap;gap:5px"><span style="font-weight:900;font-size:13px;color:#a855f7;letter-spacing:.06em">WARDEN</span><div style="display:flex;gap:5px"><span class="rc-temp">Temp &#8369;100</span><span class="rc-perm" style="background:rgba(168,85,247,.2);color:#a855f7">Perm &#8369;150</span></div></div>
+        <div class="rc-perks"><span class="rc-perk">Warden Key</span><span class="rc-perk">10 homes</span><span class="rc-perk">/fly</span><span class="rc-perk">/enderchest</span><span class="rc-perk">All effects</span></div>
+      </div>
+    </div>
+    <button class="gbtn" onclick="closeRanks();openDiscord()">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+      Purchase via Discord
+    </button>
+  </div>
+</div>
+
+<!-- WHY JOIN US OVERLAY -->
+<div class="ov" id="wju-ov" onclick="if(event.target===this)closeWJU()">
+  <div class="wj-box">
+    <div class="wj-mhdr">
+      <div class="wj-glow"></div>
+      <button class="mclose" onclick="closeWJU()">&#x2715;</button>
+      <div class="wj-mtl">Why Join Us?</div>
+      <div class="wj-msub">@everyone &bull; Kovexia SMP</div>
+    </div>
+    <div class="wj-mbody">
+      <div class="wj-item"><div class="wj-ico2" style="background:rgba(255,213,74,.1);border-color:rgba(255,213,74,.25)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#ffd54a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg></div><div><div class="wj-itl">900+ Members &amp; Growing</div><div class="wj-idesc"><strong style="color:#f0e8d0">900+ members</strong> and still growing strong.</div></div></div>
+      <div class="wj-item"><div class="wj-ico2" style="background:rgba(34,197,94,.1);border-color:rgba(34,197,94,.25)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#22c55e" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg></div><div><div class="wj-itl">Friendly &amp; Welcoming</div><div class="wj-idesc"><strong style="color:#f0e8d0">Chill environment.</strong> Meet players and enjoy the server.</div></div></div>
+      <div class="wj-item"><div class="wj-ico2" style="background:rgba(59,130,246,.1);border-color:rgba(59,130,246,.25)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#3b82f6" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></div><div><div class="wj-itl">Weekly Events</div><div class="wj-idesc"><strong style="color:#f0e8d0">Consistent events</strong> with real rewards.</div></div></div>
+      <div class="wj-item"><div class="wj-ico2" style="background:rgba(168,85,247,.1);border-color:rgba(168,85,247,.25)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#a855f7" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 12 20 22 4 22 4 12"/><rect x="2" y="7" width="20" height="5"/><path d="M12 22V7"/><path d="M12 7H7.5a2.5 2.5 0 010-5C11 2 12 7 12 7z"/><path d="M12 7h4.5a2.5 2.5 0 000-5C13 2 12 7 12 7z"/></svg></div><div><div class="wj-itl">Giveaways</div><div class="wj-idesc"><strong style="color:#f0e8d0">Regular giveaways</strong> for money, items, and perks.</div></div></div>
+      <div class="wj-item"><div class="wj-ico2" style="background:rgba(245,158,11,.1);border-color:rgba(245,158,11,.25)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg></div><div><div class="wj-itl">Balanced Economy</div><div class="wj-idesc"><strong style="color:#f0e8d0">Fair system</strong> with steady progression.</div></div></div>
+      <div class="wj-item"><div class="wj-ico2" style="background:rgba(239,68,68,.1);border-color:rgba(239,68,68,.25)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#ef4444" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/></svg></div><div><div class="wj-itl">Content Creator Friendly</div><div class="wj-idesc"><strong style="color:#f0e8d0">Support for streamers</strong> with special perks.</div></div></div>
+      <div class="wj-item"><div class="wj-ico2" style="background:rgba(20,184,166,.1);border-color:rgba(20,184,166,.25)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#14b8a6" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 11-2.12-9.36L23 10"/></svg></div><div><div class="wj-itl">Constant Updates</div><div class="wj-idesc"><strong style="color:#f0e8d0">New content, fixes, and improvements</strong> regularly.</div></div></div>
+    </div>
+    <div class="wj-foot"><button class="gbtn" onclick="closeWJU();openDiscord()"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>Join now — Play on Kovexia SMP</button></div>
+  </div>
+</div>
+
+<!-- WRITE REVIEW OVERLAY -->
+<div class="ov" id="rw-ov" onclick="if(event.target===this)closeWriteReview()">
+  <div class="mbox">
+    <button class="mclose" onclick="closeWriteReview()">&#x2715;</button>
+    <div class="m-ttl">Write a Review</div>
+    <div class="m-sub" style="margin-bottom:14px">Share your Kovexia SMP experience</div>
+    <label class="lbl">Your Name / IGN</label>
+    <input id="rw-nm" class="inp" type="text" placeholder="Your Minecraft username">
+    <label class="lbl">Rating</label>
+    <div class="star-row">
+      <button class="star-ico" id="st1" onclick="setStar(1)">&#9733;</button>
+      <button class="star-ico" id="st2" onclick="setStar(2)">&#9733;</button>
+      <button class="star-ico" id="st3" onclick="setStar(3)">&#9733;</button>
+      <button class="star-ico" id="st4" onclick="setStar(4)">&#9733;</button>
+      <button class="star-ico" id="st5" onclick="setStar(5)">&#9733;</button>
+    </div>
+    <label class="lbl">Your Review</label>
+    <textarea id="rw-txt" class="inp" placeholder="Share your experience..."></textarea>
+    <button class="contbtn" onclick="submitReview()">SUBMIT REVIEW</button>
+  </div>
+</div>
+
+<!-- STAFF LOGIN -->
+<div class="ov" id="sl-ov" onclick="if(event.target===this)closeSL()">
+  <div class="mbox">
+    <button class="mclose" onclick="closeSL()">&#x2715;</button>
+    <div class="m-ttl">Staff Panel</div>
+    <div class="m-sub">Kovexia SMP staff access only.</div>
+    <label class="lbl">Staff Password</label>
+    <input id="sl-pw" class="inp" type="password" placeholder="Enter password" onkeydown="if(event.key==='Enter')doSL()">
+    <button class="contbtn" onclick="doSL()">LOGIN</button>
+  </div>
+</div>
+
+<!-- STAFF PANEL -->
+<div class="ov" id="staff-ov" onclick="if(event.target===this)closeStaff()">
+  <div class="staff-box">
+    <div class="staff-hdr">
+      <div class="staff-ttl">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#ffd54a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        Staff Panel
+      </div>
+      <button class="mclose" style="position:static;font-size:18px" onclick="closeStaff()">&#x2715;</button>
+    </div>
+    <div class="staff-tabs">
+      <button class="s-tab on" onclick="sTab('playtime')">Playtime</button>
+      <button class="s-tab" onclick="sTab('announce')">Announcements</button>
+      <button class="s-tab" onclick="sTab('reviews')">Reviews</button>
+    </div>
+    <div class="staff-body">
+
+      <!-- PLAYTIME TAB -->
+      <div class="s-sec on" id="s-playtime">
+        <div style="font-size:12px;color:#ffd54a;font-weight:900;text-transform:uppercase;letter-spacing:.08em;margin-bottom:10px">Top Active Player</div>
+        <input id="s-tp-ign" class="s-inp" type="text" placeholder="Top player IGN">
+        <input id="s-tp-time" class="s-inp" type="text" placeholder="Playtime (e.g. 214h 32m)">
+        <button class="gbtn" style="margin-bottom:12px" onclick="saveTopPlaytime()">Save Top Player</button>
+        <div style="font-size:12px;color:#ffd54a;font-weight:900;text-transform:uppercase;letter-spacing:.08em;margin-bottom:8px">Active Players List</div>
+        <textarea id="s-active" class="s-inp" style="min-height:80px" placeholder="One IGN per line..."></textarea>
+        <button class="gbtn" onclick="saveActivePlayers()">Save Active Players</button>
+        <p style="font-size:10px;color:#444;margin-top:8px;line-height:1.6">To hook live data: add a plugin that writes playtime to a JSON endpoint, then share the URL to connect it automatically.</p>
+      </div>
+
+      <!-- ANNOUNCEMENTS TAB -->
+      <div class="s-sec" id="s-announce">
+        <input id="s-ann-t" class="s-inp" type="text" placeholder="Announcement title...">
+        <textarea id="s-ann-b" class="s-inp" placeholder="Announcement text..."></textarea>
+        <button class="gbtn" style="margin-bottom:12px" onclick="spAddAnn()">Post Announcement</button>
+        <div id="s-ann-list"></div>
+      </div>
+
+      <!-- REVIEWS TAB -->
+      <div class="s-sec" id="s-reviews">
+        <div id="s-rev-list"></div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- TOASTS -->
+<div class="t-wrap" id="t-wrap"></div>
+
+<script>
+// ════════════════════════════════════
+//  CONFIG
+// ════════════════════════════════════
+var DISCORD  = 'https://discord.gg/NSbyEqZsTh';
+var SERVER   = 'play.kovexiasmp.xyz';
+var STAFF_PW = 'Getrickr0ll_';
+
+// Default playtime data (update via staff panel)
+var DEFAULT_TOP = { ign: 'zanecc_', time: '214h 32m' };
+var DEFAULT_ACTIVE = ['zanecc_','MirageMC','SkywardX','BlazePvP','CrystalZ','NightFox','VoidRuler','LunarSMP','AzureKnight','PhantomX','IronValor','StarlitMC','CrimsonBlade','TidalWave'];
+
+// ════════════════════════════════════
+//  STATE
+// ════════════════════════════════════
+var selstar  = 0;
+var ptype    = 'java';
+var avtimer  = null;
+var curSTab  = 'playtime';
+var curTab   = 'ranks';
+
+// ════════════════════════════════════
+//  STORAGE
+// ════════════════════════════════════
+function get(k,d){try{var v=localStorage.getItem(k);return v!==null?JSON.parse(v):d;}catch(e){return d;}}
+function set(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}
+
+// ════════════════════════════════════
+//  INIT
+// ════════════════════════════════════
+renderUser();
+renderTopPlaytime();
+renderReviews();
+renderAnnouncements();
+fetchMC();
+fetchDC();
+setInterval(function(){fetchMC();fetchDC();},60000);
+
+// Set month label
+(function(){
+  var m=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  var d=new Date();
+  var el=document.getElementById('tp-month');
+  if(el)el.textContent=m[d.getMonth()]+' '+d.getFullYear();
+})();
+
+// ════════════════════════════════════
+//  TABS
+// ════════════════════════════════════
+function setTab(t) {
+  curTab = t;
+  var tabs = ['ranks','cos'];
+  for (var i=0;i<tabs.length;i++) {
+    var btn = document.getElementById('tab-'+tabs[i]+'-btn');
+    var sec = document.getElementById('tab-'+tabs[i]);
+    if (btn) btn.className = 'cat-tab' + (tabs[i]===t?' on':'');
+    if (sec) sec.style.display = tabs[i]===t ? 'block' : 'none';
+  }
+}
+
+// ════════════════════════════════════
+//  USER / LOGIN
+// ════════════════════════════════════
+function renderUser() {
+  var ign  = get('kv_ign','');
+  var type = get('kv_type','java');
+  ptype = type;
+
+  // ── Top nav ──
+  var ugst = document.getElementById('ua-guest');
+  var uusr = document.getElementById('ua-user');
+  var unam = document.getElementById('ua-name');
+  var utyp = document.getElementById('ua-type-lbl');
+  var uav  = document.getElementById('ua-av');
+
+  // ── Sidebar card ──
+  var ucgst = document.getElementById('uc-guest');
+  var ucusr = document.getElementById('uc-user');
+  var ucnam = document.getElementById('uc-name-lbl');
+  var uctyp = document.getElementById('uc-type-lbl2');
+  var ucav  = document.getElementById('uc-av-img');
+
+  if (ign) {
+    // Show logged-in state
+    if (ugst) ugst.style.display = 'none';
+    if (uusr) { uusr.style.display = 'flex'; }
+    if (unam) unam.textContent = ign;
+    if (utyp) utyp.textContent = type === 'bedrock' ? 'Bedrock' : 'Java';
+    if (uav)  { uav.src = 'https://mc-heads.net/avatar/' + ign + '/40'; uav.style.display = 'block'; }
+
+    if (ucgst) ucgst.style.display = 'none';
+    if (ucusr) { ucusr.style.display = 'flex'; }
+    if (ucnam) ucnam.textContent = ign;
+    if (uctyp) uctyp.textContent = type === 'bedrock' ? 'Bedrock Player' : 'Java Player';
+    if (ucav)  ucav.src = 'https://mc-heads.net/avatar/' + ign + '/48';
+  } else {
+    // Show guest state
+    if (ugst) ugst.style.display = 'flex';
+    if (uusr) uusr.style.display = 'none';
+    if (ucgst) ucgst.style.display = 'flex';
+    if (ucusr) ucusr.style.display = 'none';
+  }
+}
+
+function openLogin(){
+  document.getElementById('ign-inp').value='';
+  document.getElementById('ign-inp').classList.remove('hav');
+  document.getElementById('ign-av').style.display='none';
+  setType(get('kv_type','java'));
+  document.getElementById('login-ov').style.display='flex';
+  setTimeout(function(){document.getElementById('ign-inp').focus();},100);
+}
+function closeLogin(){document.getElementById('login-ov').style.display='none';}
+function setType(t){
+  ptype=t;
+  document.getElementById('java-btn').className='tog-btn'+(t==='java'?' on':'');
+  document.getElementById('br-btn').className='tog-btn'+(t==='bedrock'?' on':'');
+}
+function onIgn(){
+  var val=document.getElementById('ign-inp').value.trim();
+  var av=document.getElementById('ign-av');
+  var inp=document.getElementById('ign-inp');
+  clearTimeout(avtimer);
+  if(val.length>2){
+    avtimer=setTimeout(function(){av.src='https://mc-heads.net/avatar/'+val+'/32';av.style.display='block';inp.classList.add('hav');},600);
+  } else {av.style.display='none';inp.classList.remove('hav');}
+}
+function doLogin(){
+  var val=document.getElementById('ign-inp').value.trim();
+  if(!val){showToast('Please enter your IGN!');return;}
+  set('kv_ign',val);set('kv_type',ptype);
+  closeLogin();renderUser();renderTopPlaytime();showToast('Welcome, '+val+'!');
+}
+function doLogout(){set('kv_ign','');renderUser();renderTopPlaytime();}
+
+// ════════════════════════════════════
+//  ACTIONS
+// ════════════════════════════════════
+function openDiscord(){window.open(DISCORD,'_blank');showToast('Opening Discord...');}
+function copyIP(){
+  function done(){
+    document.getElementById('play-lbl').textContent='Copied!';
+    document.getElementById('copy-tag').textContent='Done';
+    document.getElementById('play-ico').style.display='none';
+    document.getElementById('check-ico').style.display='inline-block';
+    showToast('Copied: '+SERVER);
+    setTimeout(function(){
+      document.getElementById('play-lbl').textContent='play.kovexiasmp.xyz';
+      document.getElementById('copy-tag').textContent='Copy';
+      document.getElementById('play-ico').style.display='inline-block';
+      document.getElementById('check-ico').style.display='none';
+    },2200);
+  }
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(SERVER).then(done).catch(function(){fbCopy();done();});}
+  else{fbCopy();done();}
+}
+function fbCopy(){var t=document.createElement('textarea');t.value=SERVER;t.style.cssText='position:fixed;top:-9999px;left:-9999px';document.body.appendChild(t);t.select();try{document.execCommand('copy');}catch(e){}document.body.removeChild(t);}
+
+function openRanks(){document.getElementById('ranks-ov').style.display='flex';}
+function closeRanks(){document.getElementById('ranks-ov').style.display='none';}
+function openWJU(){document.getElementById('wju-ov').style.display='flex';}
+function closeWJU(){document.getElementById('wju-ov').style.display='none';}
+
+// ════════════════════════════════════
+//  TOP PLAYTIME
+// ════════════════════════════════════
+function renderTopPlaytime(){
+  var tp   = get('kv_top_playtime', DEFAULT_TOP);
+  var list = get('kv_active_players', DEFAULT_ACTIVE);
+  var feat = document.getElementById('tp-feat');
+  var grid = document.getElementById('tp-grid');
+  var me   = get('kv_ign', '');
+
+  if(feat) feat.innerHTML =
+    '<div class="tp-av"><img src="https://mc-heads.net/avatar/'+xss(tp.ign)+'/64" crossorigin="anonymous" alt="av" onerror="this.style.display=\'none\'"></div>'+
+    '<div><div class="tp-name">'+xss(tp.ign)+'</div><div class="tp-time">'+xss(tp.time||'—')+'</div></div>'+
+    '<div style="font-size:22px;margin-left:auto">&#9989;</div>';
+
+  if(grid){
+    var html='';
+    // If logged in and not already in staff list, prepend their skin with gold border
+    var meInList = false;
+    for(var j=0;j<list.length;j++){if(list[j].toLowerCase()===(me||'').toLowerCase()){meInList=true;break;}}
+    if(me && !meInList){
+      html+='<div class="tpr-av" title="'+xss(me)+' — You" style="border-color:rgba(255,213,74,.7);box-shadow:0 0 8px rgba(255,213,74,.3)">'+
+        '<img src="https://mc-heads.net/avatar/'+xss(me)+'/36" crossorigin="anonymous" loading="lazy" alt="'+xss(me)+'" onerror="this.style.display=\'none\'"></div>';
+    }
+    for(var i=0;i<list.length;i++){
+      var isMe = me && list[i].toLowerCase() === me.toLowerCase();
+      var style = isMe ? ' style="border-color:rgba(255,213,74,.7);box-shadow:0 0 8px rgba(255,213,74,.3)"' : '';
+      var title = isMe ? xss(list[i])+' — You' : xss(list[i]);
+      html+='<div class="tpr-av" title="'+title+'"'+style+'>'+
+        '<img src="https://mc-heads.net/avatar/'+xss(list[i])+'/36" crossorigin="anonymous" loading="lazy" alt="'+xss(list[i])+'" onerror="this.style.display=\'none\'"></div>';
+    }
+    grid.innerHTML=html||'<span style="font-size:11px;color:#444">No active players listed.</span>';
+  }
+}
+
+// ════════════════════════════════════
+//  REVIEWS
+// ════════════════════════════════════
+function renderReviews(){
+  var list=get('kv_reviews',[]);
+  var el=document.getElementById('rev-list');
+  if(!list.length){el.innerHTML='<div class="no-rev">No reviews yet. Be the first!</div>';return;}
+  var html='';
+  for(var j=list.length-1;j>=0;j--){
+    var r=list[j];var stars='';
+    for(var s=1;s<=5;s++)stars+=s<=r.stars?'&#9733;':'&#9734;';
+    html+='<div class="rev-item"><div class="rev-top"><span class="rev-name">'+xss(r.name)+'</span><span class="rev-stars">'+stars+'</span></div><div class="rev-text">'+xss(r.text)+'</div><div class="rev-date">'+xss(r.date)+'</div></div>';
+  }
+  el.innerHTML=html;
+}
+function openWriteReview(){
+  selstar=0;
+  document.getElementById('rw-nm').value=get('kv_ign','');
+  document.getElementById('rw-txt').value='';
+  updateStars();
+  document.getElementById('rw-ov').style.display='flex';
+}
+function closeWriteReview(){document.getElementById('rw-ov').style.display='none';}
+function setStar(n){selstar=n;updateStars();}
+function updateStars(){for(var i=1;i<=5;i++)document.getElementById('st'+i).className='star-ico'+(i<=selstar?' lit':'');}
+function submitReview(){
+  var nm=document.getElementById('rw-nm').value.trim();
+  var txt=document.getElementById('rw-txt').value.trim();
+  if(!nm){showToast('Please enter your name!');return;}
+  if(!selstar){showToast('Please pick a star rating!');return;}
+  if(!txt){showToast('Please write something!');return;}
+  var list=get('kv_reviews',[]);
+  var d=new Date();
+  list.push({name:nm,stars:selstar,text:txt,date:d.toLocaleDateString('en-US',{year:'numeric',month:'short',day:'numeric'}),approved:true});
+  set('kv_reviews',list);
+  closeWriteReview();
+  showToast('Review submitted! Thank you!');
+}
+
+// ════════════════════════════════════
+//  ANNOUNCEMENTS
+// ════════════════════════════════════
+function renderAnnouncements(){
+  var list=get('kv_ann',[]);
+  var sec=document.getElementById('ann-sec');
+  var el=document.getElementById('ann-list');
+  if(!list.length){sec.style.display='none';return;}
+  sec.style.display='block';
+  var html='';
+  for(var i=0;i<list.length;i++){
+    html+='<div class="ann-item"><div class="ann-ttl">'+xss(list[i].title)+'</div><div class="ann-txt">'+xss(list[i].body)+'</div></div>';
+  }
+  el.innerHTML=html;
+}
+
+// ════════════════════════════════════
+//  STAFF LOGIN
+// ════════════════════════════════════
+function openStaffLogin(){
+  document.getElementById('sl-pw').value='';
+  document.getElementById('sl-ov').style.display='flex';
+  setTimeout(function(){document.getElementById('sl-pw').focus();},100);
+}
+function closeSL(){document.getElementById('sl-ov').style.display='none';}
+function doSL(){
+  var pw=document.getElementById('sl-pw').value;
+  if(pw===STAFF_PW){closeSL();openStaff();}
+  else{
+    showToast('Incorrect password!');
+    document.getElementById('sl-pw').value='';
+    document.getElementById('sl-pw').style.borderColor='rgba(239,68,68,.6)';
+    setTimeout(function(){document.getElementById('sl-pw').style.borderColor='';},1400);
+  }
+}
+function openStaff(){
+  var tp=get('kv_top_playtime',DEFAULT_TOP);
+  document.getElementById('s-tp-ign').value=tp.ign;
+  document.getElementById('s-tp-time').value=tp.time||'';
+  document.getElementById('s-active').value=get('kv_active_players',DEFAULT_ACTIVE).join('\n');
+  sTab('playtime');
+  spRenderAnn();spRenderReviews();
+  document.getElementById('staff-ov').style.display='flex';
+}
+function closeStaff(){document.getElementById('staff-ov').style.display='none';}
+function sTab(t){
+  curSTab=t;
+  var tabs=['playtime','announce','reviews'];
+  for(var i=0;i<tabs.length;i++){
+    var btns=document.querySelectorAll('.s-tab');
+    var sec=document.getElementById('s-'+tabs[i]);
+    if(btns[i])btns[i].className='s-tab'+(tabs[i]===t?' on':'');
+    if(sec)sec.className='s-sec'+(tabs[i]===t?' on':'');
+  }
+}
+function saveTopPlaytime(){
+  var ign=document.getElementById('s-tp-ign').value.trim();
+  var time=document.getElementById('s-tp-time').value.trim();
+  if(!ign){showToast('Enter an IGN!');return;}
+  set('kv_top_playtime',{ign:ign,time:time||'—'});
+  renderTopPlaytime();showToast('Top player updated!');
+}
+function saveActivePlayers(){
+  var raw=document.getElementById('s-active').value.trim();
+  var list=raw.split('\n').map(function(s){return s.trim();}).filter(function(s){return s.length>0;});
+  set('kv_active_players',list);
+  renderTopPlaytime();showToast('Active players updated!');
+}
+function spAddAnn(){
+  var t=document.getElementById('s-ann-t').value.trim();
+  var b=document.getElementById('s-ann-b').value.trim();
+  if(!t||!b){showToast('Fill in both fields!');return;}
+  var list=get('kv_ann',[]);list.push({title:t,body:b});set('kv_ann',list);
+  document.getElementById('s-ann-t').value='';document.getElementById('s-ann-b').value='';
+  renderAnnouncements();spRenderAnn();showToast('Announcement posted!');
+}
+function spDelAnn(i){
+  var list=get('kv_ann',[]);list.splice(i,1);set('kv_ann',list);
+  renderAnnouncements();spRenderAnn();showToast('Deleted.');
+}
+function spRenderAnn(){
+  var list=get('kv_ann',[]);
+  var el=document.getElementById('s-ann-list');
+  if(!list.length){el.innerHTML='<p style="color:#444;font-size:11px">No announcements.</p>';return;}
+  var html='';
+  for(var i=0;i<list.length;i++){
+    html+='<div class="s-card" style="display:flex;align-items:center;gap:8px"><span style="flex:1;font-size:12px;color:#ffd54a;font-weight:700">'+xss(list[i].title)+'</span><button class="del-btn" onclick="spDelAnn('+i+')">Del</button></div>';
+  }
+  el.innerHTML=html;
+}
+function spApprove(i){
+  var list=get('kv_reviews',[]);
+  if(list[i])list[i].approved=true;set('kv_reviews',list);
+  renderReviews();spRenderReviews();showToast('Approved!');
+}
+function spDelRev(i){
+  var list=get('kv_reviews',[]);list.splice(i,1);set('kv_reviews',list);
+  renderReviews();spRenderReviews();showToast('Deleted.');
+}
+function spRenderReviews(){
+  var list=get('kv_reviews',[]);
+  var el=document.getElementById('s-rev-list');
+  if(!list.length){el.innerHTML='<p style="color:#444;font-size:11px;text-align:center;padding:16px 0">No reviews yet.</p>';return;}
+  var html='';
+  for(var i=list.length-1;i>=0;i--){
+    var r=list[i];var stars='';
+    for(var s=1;s<=5;s++)stars+=s<=r.stars?'&#9733;':'&#9734;';
+    var badge=r.approved?'<span class="status-badge status-approved">Approved</span>':'<span class="status-badge status-pending">Pending</span>';
+    var apvBtn=!r.approved?'<button class="apv-btn" onclick="spApprove('+i+')">Approve</button>':'';
+    html+='<div class="s-card"><div style="display:flex;align-items:flex-start;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:5px"><div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap"><span style="font-size:12px;font-weight:700;color:#f0e8d0">'+xss(r.name)+'</span><span style="color:#ffd54a;font-size:11px">'+stars+'</span>'+badge+'</div><div>'+apvBtn+'<button class="del-btn" onclick="spDelRev('+i+')">Delete</button></div></div><div style="font-size:11px;color:#666">'+xss(r.text)+'</div></div>';
+  }
+  el.innerHTML=html;
+}
+
+// ════════════════════════════════════
+//  LIVE STATS
+// ════════════════════════════════════
+function showMC(online,count){
+  var bub=document.getElementById('mc-bubble');
+  var dot=document.getElementById('mc-dot');
+  if(!bub)return;
+  bub.innerHTML='<span style="font-size:20px;font-weight:900;color:'+(online?'#ffd54a':'#ef4444')+'">'+(online?count:'OFF')+'</span>';
+  if(dot){dot.style.background=online?'#22c55e':'#ef4444';dot.style.display='inline-block';}
+}
+function fetchMC(){
+  fetch('https://api.mcstatus.io/v2/status/java/'+SERVER)
+    .then(function(r){return r.json();})
+    .then(function(d){
+      if(d&&typeof d.online!=='undefined')showMC(d.online,d.online&&d.players?d.players.online:0);
+      else throw 0;
+    }).catch(function(){
+      fetch('https://api.mcsrvstat.us/3/'+SERVER)
+        .then(function(r){return r.json();})
+        .then(function(d){showMC(d&&d.online,d&&d.online&&d.players?(d.players.online||0):0);})
+        .catch(function(){showMC(false,0);});
+    });
+}
+function fetchDC(){
+  fetch('https://discord.com/api/v10/invites/NSbyEqZsTh?with_counts=true')
+    .then(function(r){return r.json();})
+    .then(function(d){
+      var n=(d&&d.approximate_member_count)?d.approximate_member_count:'—';
+      var bub=document.getElementById('dc-bubble');
+      if(bub)bub.innerHTML='<span style="font-size:20px;font-weight:900;color:#ffd54a">'+n+'</span>';
+    }).catch(function(){
+      var bub=document.getElementById('dc-bubble');
+      if(bub)bub.innerHTML='<span style="font-size:20px;font-weight:900;color:#ffd54a">—</span>';
+    });
+}
+
+// ════════════════════════════════════
+//  TOAST
+// ════════════════════════════════════
+function showToast(msg){
+  var wrap=document.getElementById('t-wrap');
+  var el=document.createElement('div');
+  el.className='toast';el.textContent=msg;
+  wrap.appendChild(el);
+  setTimeout(function(){
+    el.style.animation='tout .25s ease forwards';
+    setTimeout(function(){if(el.parentNode)el.parentNode.removeChild(el);},280);
+  },2400);
+}
+
+// ════════════════════════════════════
+//  XSS ESCAPE
+// ════════════════════════════════════
+function xss(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+</script>
+</body>
+</html>
